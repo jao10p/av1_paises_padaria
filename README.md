@@ -34,7 +34,8 @@ av1-dwb-nome-sobrenome-2bimestre/
 1. Abra a pasta do projeto no navegador.
 2. Abra `index.html` diretamente ou sirva a pasta com um servidor local simples.
 3. A página inicial carrega os países da API e exibe cards responsivos.
-4. Clique em `Ver detalhes` para abrir a página `detalhes.html` com informações completas do país.
+4. Use a barra de busca para filtrar países em tempo real.
+5. Clique em `Ver detalhes` para abrir a página `detalhes.html` com informações completas do país.
 
 ## Funcionalidades
 
@@ -42,15 +43,17 @@ av1-dwb-nome-sobrenome-2bimestre/
 - Cards responsivos com Bootstrap 5
 - Loading spinner durante o carregamento
 - Tratamento de erro para falhas na API
+- Barra de busca para filtrar países por nome (em português ou inglês)
 - Navegação para página de detalhes usando `URLSearchParams`
-- Detalhes do país com bandeira, capital, região, sub-região, idiomas, moedas, área e mapa
+- Detalhes do país com bandeira, capital, região, sub-região, idiomas, moedas, área e continente
+- Nomes dos países exibidos em português quando disponíveis
 
 ## API utilizada
 
 O projeto consome a API `https://restcountries.com/` para obter dados de países.
 
-- Página inicial: `https://restcountries.com/v3.1/all?fields=name,flags,capital,region,population,cca3`
-- Página de detalhes: `https://restcountries.com/v3.1/alpha/{codigo-cca3}?fields=name,flags,capital,region,subregion,population,area,languages,currencies,continents,maps`
+- Página inicial: `https://restcountries.com/v3.1/all?fields=name,translations,flags,capital,region,population,cca3`
+- Página de detalhes: `https://restcountries.com/v3.1/alpha/{codigo-cca3}?fields=name,translations,flags,capital,region,subregion,population,area,languages,currencies,continents`
 - Navegação por código: `detalhes.html?code={CCA3}`
 
 ## Observações
@@ -61,7 +64,7 @@ O projeto consome a API `https://restcountries.com/` para obter dados de países
 
 ## Prints ilustrativos
 
-- `screenshot-lista.png` - Lista de países
+- `screenshot-lista.png` - Lista de países com busca
 - `screenshot-detalhes.png` - Página de detalhes
 
 *(Utilize placeholders de imagem conforme solicitado pela avaliação.)*

@@ -1,6 +1,26 @@
-const apiURL = 'https://restcountries.com/v3.1/all?fields=name,flags,capital,region,population,cca3';
+const apiURL = 'https://restcountries.com/v3.1/all?fields=name,translations,flags,capital,region,population,cca3';
 const cardContainer = document.getElementById('countries-container');
 const statusContainer = document.getElementById('status-container');
+const searchInput = document.getElementById('search-input');
+let countriesData = [];
+
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.trim().toLowerCase();
+  const filtered = countriesData.filter((country) => {
+    const countryName = getCountryName(country).toLowerCase();
+    const englishName = country.name?.common?.toLowerCase() || '';
+    return countryName.includes(query) || englishName.includes(query);
+  });
+  renderCountryCards(filtered);
+});
+
+function getCountryName(country) {
+  return (
+    country.name?.translations?.por?.common ||
+    country.name?.common ||
+    '—'
+  );
+}
 
 async function fetchCountries() {
   try {
@@ -10,6 +30,7 @@ async function fetchCountries() {
       throw new Error('Erro ao carregar dados da API.');
     }
     const countries = await response.json();
+    countriesData = countries;
     renderCountryCards(countries);
   } catch (error) {
     showError('Não foi possível carregar os países. Tente novamente mais tarde.');
@@ -36,17 +57,19 @@ function showError(message) {
 
 function renderCountryCards(countries) {
   if (!countries || countries.length === 0) {
+    cardContainer.innerHTML = '';
     showError('Nenhum país encontrado.');
     return;
   }
+
   statusContainer.innerHTML = '';
-  const sorted = countries.sort((a, b) => a.name.common.localeCompare(b.name.common, 'pt-BR'));
+  const sorted = countries.sort((a, b) => getCountryName(a).localeCompare(getCountryName(b), 'pt-BR'));
   const cards = sorted.map(createCountryCard).join('');
   cardContainer.innerHTML = cards;
 }
 
 function createCountryCard(country) {
-  const name = country.name.common || '—';
+  const name = getCountryName(country);
   const capital = Array.isArray(country.capital) ? country.capital[0] : '—';
   const region = country.region || '—';
   const population = country.population ? numberWithSeparator(country.population) : '—';
